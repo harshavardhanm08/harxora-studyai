@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harxora StudyAI — Ask your notes. Get answers with sources.</title>
+  <meta name="description" content="Upload your study PDFs and ask questions. Every answer cites the document and page it came from.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='7' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='url(%23g)' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span class="orb orb-cyan"></span><span class="orb orb-violet"></span></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>Harxora <span class="gradient-text">StudyAI</span></h1>
+        <p>Ask your notes. Get answers with sources.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="mode-badge" class="mode-badge" hidden>Demo mode</span>
+      <button id="clear-chat" class="btn btn-ghost" type="button">Clear chat</button>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="demo-banner" hidden>
+    <strong>Demo mode:</strong> no API key is configured on the server, so answers are
+    quoted directly from your documents with citations. Set <code>GEMINI_API_KEY</code>
+    (free tier) to get written answers synthesised from your notes.
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar glass" aria-label="Document library">
+      <div class="sidebar-head">
+        <h2>Your library</h2>
+        <span id="doc-count" class="muted"></span>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button"
+           aria-label="Upload PDF documents">
+        <p class="dropzone-title">Drop PDFs here</p>
+        <p class="muted small">or click to browse · notes, textbooks, slides · max 20 MB each</p>
+        <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+      <div id="upload-status" class="upload-status" aria-live="polite"></div>
+
+      <ul id="doc-list" class="doc-list"></ul>
+
+      <div class="sidebar-foot">
+        <button id="quiz-btn" class="btn btn-gradient" type="button">Quiz me</button>
+        <p class="muted small">5 MCQs from the selected document. Answers stay hidden until you tap.</p>
+      </div>
+    </aside>
+
+    <section class="chat glass" aria-label="Chat">
+      <div id="messages" class="messages" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <h2>What do you want to revise today?</h2>
+          <p class="muted">Answers come only from your documents, with a citation for every claim.
+             If your notes don't cover something, StudyAI says so instead of guessing.</p>
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-form">
+        <label class="visually-hidden" for="question">Ask a question about your documents</label>
+        <textarea id="question" rows="1" maxlength="2000"
+                  placeholder="Ask anything from your notes…"></textarea>
+        <button id="send-btn" class="btn btn-gradient" type="submit">Ask</button>
+      </form>
+    </section>
+
+    <aside id="source-panel" class="source-panel glass" aria-label="Sources">
+      <div class="sidebar-head">
+        <h2>Sources</h2>
+        <button id="close-sources" class="btn btn-ghost btn-small" type="button">Close</button>
+      </div>
+      <p id="source-hint" class="muted small">Citation chips in an answer open the exact passage here.</p>
+      <div id="source-list" class="source-list"></div>
+    </aside>
+  </main>
+
+  <div id="quiz-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+    <div class="modal-card glass">
+      <div class="sidebar-head">
+        <h2 id="quiz-title">Quiz</h2>
+        <button id="close-quiz" class="btn btn-ghost btn-small" type="button">Close</button>
+      </div>
+      <p id="quiz-meta" class="muted small"></p>
+      <div id="quiz-body" class="quiz-body"></div>
+      <p id="quiz-score" class="quiz-score" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <footer class="footer muted small">
+    Built by Harsha Vardhan Maradana · Answers are grounded in your documents — always verify before an exam.
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
