@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="Harxora StudyAI logo" width="160"></p>
+
 # Harxora StudyAI
 
 **Ask your notes. Get answers with sources.**
