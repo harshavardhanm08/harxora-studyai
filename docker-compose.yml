@@ -1,0 +1,22 @@
+services:
+  studyai:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      # Generate with: openssl rand -hex 32
+      TOKEN_SECRET: ${TOKEN_SECRET:?set TOKEN_SECRET in your shell or .env}
+      # Optional: free-tier Gemini key for written answers.
+      # Without it the app runs in demo mode (quoted answers with citations).
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DATABASE_PATH: /data/studyai.db
+    volumes:
+      - studyai-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+
+volumes:
+  studyai-data:
