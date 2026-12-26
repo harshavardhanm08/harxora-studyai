@@ -4,6 +4,9 @@
 
 **Ask your notes. Get answers with sources.**
 
+🚀 **Live demo:** https://harxora-studyai.onrender.com — no login, just open and ask.
+(Free tier: first load after idle can take ~30–60s to wake.)
+
 Built by Harsha Vardhan Maradana.
 
 Upload your study PDFs — notes, textbooks, slides — and ask questions in chat.
@@ -146,8 +149,10 @@ pip-audit -r requirements.txt
 
 ## Screenshots
 
-_Coming after deployment — library + chat with citation chips, source panel,
-and quiz mode._
+![Harxora StudyAI — library, cited chat answers, and source panel](docs/screenshot-chat.jpg)
+
+_Library (left), grounded chat with citation chips (centre), and the source
+panel showing the exact passage, page, and relevance score (right)._
 
 ## Roadmap
 
